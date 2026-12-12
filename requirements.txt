@@ -1,6 +1,5 @@
 numpy
-scipy
+pandas
 networkx
 scikit-learn
 matplotlib
-python-louvain

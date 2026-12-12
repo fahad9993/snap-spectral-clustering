@@ -1,0 +1,4 @@
+Setting,ARI,NMI,Modularity
+"Spectral clustering, k = 2",0.018 ± 0.000,0.149 ± 0.000,0.108 ± 0.000
+"Spectral clustering, k = 42",0.431 ± 0.009,0.705 ± 0.004,0.260 ± 0.002
+True departments (reference),1,1,0.288

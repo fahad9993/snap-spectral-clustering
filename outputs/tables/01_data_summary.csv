@@ -1,0 +1,10 @@
+,value
+People (nodes),1005
+Directed edges,25571
+Self-loops (people emailing themselves),642
+Departments,42
+Every person has exactly one department,yes
+Reciprocity,0.711
+Connected components (direction ignored),20
+Largest connected component (people),986
+Other components,19 single isolated people

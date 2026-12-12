@@ -1,8 +1,6 @@
-# Data (fetched via scripts/download_data.py)
+# Data (download from SNAP, see README)
 data/raw/*
-data/processed/*
 !data/raw/.gitkeep
-!data/processed/.gitkeep
 
 # Python
 __pycache__/
