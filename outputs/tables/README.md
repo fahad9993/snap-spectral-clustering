@@ -19,4 +19,4 @@ The explanations of each step are in the notebook itself.
 | `02_department_sizes.png` | 2. Preprocess | Number of people per department |
 | `03_eigenvalues_eigengap.png` | 3. Laplacian | Smallest 50 eigenvalues and the eigengaps |
 | `05_department_cluster_heatmap.png` | 5. Evaluation | Share of each department in each cluster (*k* = 42) |
-| `05_network_departments_vs_clusters.png` | 5. Evaluation | Force-directed network drawing, coloured by true department and by cluster (*k* = 42) |
+| `05_network_k2_vs_k42.png` | 5. Evaluation | Force-directed network drawing, coloured by the eigengap clustering (*k* = 2) and by the *k* = 42 clustering |
