@@ -6,8 +6,10 @@
 
 ```bash
 pip install -r requirements.txt
-python scripts/download_data.py
 ```
+
+Download `email-Eu-core.txt.gz` and `email-Eu-core-department-labels.txt.gz` from
+[SNAP](https://snap.stanford.edu/data/email-Eu-core.html) into `data/raw/`.
 
 ## How to Reproduce
 
