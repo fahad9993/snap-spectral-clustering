@@ -25,3 +25,6 @@ report/*.pdf
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Personal notes (not part of the project)
+TEACHER_QUESTIONS.md
