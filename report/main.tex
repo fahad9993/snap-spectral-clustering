@@ -1,0 +1,509 @@
+\documentclass[12pt]{article}
+
+% ---------- Packages ----------
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage[english]{babel}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=apa]{biblatex}
+\addbibresource{reference.bib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+%\usepackage{cleveref}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{tocloft}
+\usepackage{float}   % for [H] figure placement
+\usepackage{tabularx}
+\usepackage{array}
+
+\graphicspath{{../outputs/figures/}}
+
+%% ---------- Custom Email ----------
+
+\makeatletter
+\newcommand{\email}[1]{%
+    \begingroup
+    \def\UrlBreaks{\do\@\do\.}% Only allow breaks at @ and .
+    \def\UrlBigBreaks{}%
+    \def\UrlNoBreaks{}%
+    \def\UrlOrds{}% Clear xurl's default breaks after letters/numbers
+    \href{mailto:#1}{\nolinkurl{#1}}%
+    \endgroup
+}
+\makeatother
+
+% ---------- Code listing style (for Python code blocks) ----------
+\lstdefinestyle{python}{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{teal},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    frame=single,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4
+}
+\lstset{style=python}
+
+\lstdefinestyle{compact}{
+    language=Python,
+    basicstyle=\ttfamily\scriptsize,   % smaller than \small
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{teal},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    frame=single,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=2,
+    columns=fullflexible,
+    xleftmargin=1em
+}
+
+% ---------- Cover page color (adjust RGB to match your exact previous shade if needed) ----------
+\definecolor{blue-x}{HTML}{4472C4}
+
+% Optional: nicer listing names
+\renewcommand{\lstlistlistingname}{List of Listings}
+\renewcommand{\lstlistingname}{Listing}
+
+% Skip indentation for paragraphs but keep in between spacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+% Control section heading and spacing
+\titleformat{\section}
+{\normalfont\Large\bfseries}
+{\thesection}
+{1em}
+{}
+
+\titlespacing*{\section}
+{0pt}{2.0ex}{0.8ex}
+
+\titleformat{\subsection}
+{\normalfont\large\bfseries}
+{\thesubsection}
+{1em}
+{}
+
+\titlespacing*{\subsection}
+{0pt}{1.5ex}{0.6ex}
+
+\titleformat{\subsubsection}
+{\normalfont\normalsize\bfseries}
+{\thesubsubsection}
+{1em}
+{}
+
+\titlespacing*{\subsubsection}
+{0pt}{1.2ex}{0.4ex}
+
+% Shell/PowerShell listing style (no Python keywords, no line numbers)
+\lstdefinestyle{shell}{
+    style=python,
+    language={},
+    numbers=none,
+    keywordstyle={},
+    commentstyle={},
+    stringstyle={},
+    postbreak=\mbox{\textcolor{gray}{$\hookrightarrow$}\space}
+}
+
+% \shot{path}{caption}{label}
+\newcommand{\shot}[3]{%
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{#1}
+        \caption{#2}\label{#3}
+\end{figure}}
+
+% \shotpair{path1}{path2}{caption}{label}  (two stacked images, one caption)
+\newcommand{\shotpair}[4]{%
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{#1}\\[6pt]
+        \includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{#2}
+        \caption{#3}\label{#4}
+\end{figure}}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% COVER PAGE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{titlepage}
+    \centering
+    {\singlespacing\fontsize{20pt}{22pt}\selectfont\textbf{\textcolor{blue-x}{Spectral Clustering of the Email-Eu-core Network: Can Email Communication Reveal Departments?}}\par}
+
+    \vfill
+
+    {\large\textbf{\underline{WM\_ASDS22: Machine Learning for Data Science (Section: A)}}}\\[8pt]
+    {\large\textbf{Spring 2026}}\\[8pt]
+    {\large\textbf{Submission Date: 18 December 2026}}
+
+    \vfill
+
+    \includegraphics{ju_logo.jpg}
+
+    \vfill
+
+    {\fontsize{18pt}{20pt}\selectfont\textbf{\textcolor{blue-x}{Submitted by}}}
+    \vspace{8pt}
+
+    %{\fontsize{14pt}{16pt}\selectfont Group Name: \textbf{Data Explorers}}\\[8pt]
+    {\fontsize{14pt}{16pt}\selectfont Group Members ID: 20241307, 20251701, 20251702, 20251717, 20251739}
+
+    \vfill
+
+    {\fontsize{18pt}{20pt}\selectfont\textbf{\textcolor{blue-x}{Submitted to}}}
+
+    \vspace{8pt}
+
+    {\fontsize{14pt}{16pt}\selectfont Md. Habibur Rahman}\\[8pt]
+    {\fontsize{14pt}{16pt}\selectfont Associate Professor}
+
+    \vfill
+
+    {\fontsize{18pt}{20pt}\selectfont\textbf{\textcolor{blue-x}{Department of Statistics \& Data Science}}}\\[8pt]
+
+    {\fontsize{18pt}{20pt}\selectfont\textbf{\textcolor{blue-x}{Jahangirnagar University}}}
+\end{titlepage}
+
+\clearpage
+
+\begingroup
+
+% Suppress page numbers throughout the front matter
+\pagestyle{empty}
+
+% Also suppress page numbers on pages that force the 'plain' style
+\makeatletter
+\let\ps@plain\ps@empty
+\makeatother
+
+% Table of Contents
+\tableofcontents
+\clearpage
+
+% List of Figures
+\listoffigures
+
+% List of Tables
+\listoftables
+
+\clearpage
+
+\endgroup
+
+% Restore page numbering for the main report
+\pagestyle{plain}
+
+% =========================================================
+\section{Introduction}
+% =========================================================
+
+\subsection{Background and Motivation}
+
+Many real systems can be described as networks: people connected by friendships, web pages connected by links, or employees connected by the emails they exchange. A common question is whether such a network contains \emph{communities}, groups of nodes that are more densely connected to each other than to the rest of the network.
+
+Spectral clustering is a standard method for finding such groups. It uses the eigenvectors of a matrix derived from the graph, the graph Laplacian, to place every node in a low-dimensional space, and then clusters the nodes in that space with k-means~\parencite{vonluxburg2007tutorial}.
+
+\subsection{Problem Statement}
+
+This project applies spectral clustering to the email-Eu-core network from the Stanford Network Analysis Project (SNAP)~\parencite{snap_email_eu_core}. The network records which members of a European research institution emailed each other, and every person is labelled with one of 42 departments. Because the departments are known, the clusters can be compared with a real ground truth.
+
+The research question is: \emph{can spectral clustering recover the departments of the institution using only who emailed whom?}
+
+\subsection{Objectives}
+
+The main objectives of this study are:
+
+\begin{itemize}
+    \item To prepare the email network for spectral clustering and check that the data are consistent.
+    \item To compute the symmetric normalized Laplacian and use the eigengap heuristic to choose the number of clusters.
+    \item To implement the Ng--Jordan--Weiss (NJW) spectral clustering algorithm.
+    \item To evaluate the clusters against the true departments with the Adjusted Rand Index (ARI) and Normalized Mutual Information (NMI), and on the graph alone with modularity.
+    \item To discuss where the method works, where it fails, and the limitations of the analysis.
+\end{itemize}
+
+% =========================================================
+\section{Dataset Description}
+% =========================================================
+
+\subsection{Data Source}
+
+The dataset was downloaded from the Stanford Large Network Dataset Collection, SNAP~\parencite{snapnets}. It was generated from email data of a large European research institution and contains only emails exchanged between members of the institution~\parencite{leskovec2007graph,yin2017local}. Two files were used:
+
+\begin{itemize}
+    \item \nolinkurl{email-Eu-core.txt.gz}: a directed edge list. A line \texttt{u v} means that person \texttt{u} sent at least one email to person \texttt{v}.
+    \item \nolinkurl{email-Eu-core-department-labels.txt.gz}: one line \texttt{node department} per person, giving the ground-truth department.
+\end{itemize}
+
+\subsection{Dataset Characteristics}
+
+\autoref{tab:data_summary} summarizes the raw data. The label file and the graph contain exactly the same 1,005 people, and every person has exactly one department.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Summary of the raw email-Eu-core data}
+    \label{tab:data_summary}
+    \begin{tabular}{lr}
+        \toprule
+        \textbf{Property} & \textbf{Value} \\
+        \midrule
+        People (nodes) & 1,005 \\
+        Directed edges & 25,571 \\
+        Self-loops (people emailing themselves) & 642 \\
+        Departments & 42 \\
+        Reciprocity & 0.711 \\
+        Connected components (direction ignored) & 20 \\
+        Largest connected component & 986 people \\
+        Other components & 19 isolated people \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\emph{Reciprocity} is the share of emails $u \to v$ for which $v$ also emailed $u$. A value of 0.711 means that most links are two-way. When the direction of the edges is ignored and self-loops are removed, the network falls into one large component of 986 people and 19 people who have no link to anyone else.
+
+\subsection{Department Sizes}
+
+The departments are very unequal in size (\autoref{fig:dept_sizes}). Within the largest connected component they range from 1 to 107 people, with a median of 14. Seven departments have fewer than five people.
+
+\shot{02_department_sizes.png}
+{Department sizes in the largest connected component ($n = 986$).}
+{fig:dept_sizes}
+
+% =========================================================
+\section{Methodology}
+% =========================================================
+
+\subsection{Workflow}
+
+The whole analysis is carried out in one Jupyter notebook (\nolinkurl{notebooks/Spectral_Clustering.ipynb}) using Python with NumPy, pandas, NetworkX~\parencite{hagberg2008networkx}, scikit-learn~\parencite{pedregosa2011sklearn} and Matplotlib. \autoref{fig:workflow} shows the main steps.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        box/.style={draw, rounded corners, fill=blue-x!10, align=center,
+                    text width=2.0cm, minimum height=1.3cm, font=\small},
+        arr/.style={-{Stealth[length=2mm]}, thick},
+        node distance=0.45cm
+    ]
+        \node[box] (load) {Load and check data};
+        \node[box, right=of load] (pre) {Undirected graph, LCC};
+        \node[box, right=of pre] (lap) {Normalized Laplacian};
+        \node[box, right=of lap] (k) {Choose $k$ (eigengap, 42)};
+        \node[box, right=of k] (njw) {NJW spectral clustering};
+        \node[box, right=of njw] (eval) {ARI, NMI, modularity};
+        \draw[arr] (load) -- (pre);
+        \draw[arr] (pre) -- (lap);
+        \draw[arr] (lap) -- (k);
+        \draw[arr] (k) -- (njw);
+        \draw[arr] (njw) -- (eval);
+    \end{tikzpicture}
+    \caption{Main steps of the analysis.}
+    \label{fig:workflow}
+\end{figure}
+
+\subsection{Data Preprocessing}
+
+Three operations prepare the graph for spectral clustering:
+
+\begin{enumerate}
+    \item \textbf{Make the graph undirected.} Two people are linked if either one emailed the other. Spectral clustering as used here requires a symmetric adjacency matrix, and with a reciprocity of 0.711 most links are already two-way.
+    \item \textbf{Remove self-loops.} A self-loop increases a person's degree without linking them to anyone else.
+    \item \textbf{Keep the largest connected component (LCC).} An isolated person has degree 0, and the normalized Laplacian divides by the square root of the degree. In addition, every separate component adds an extra zero eigenvalue, which would distort the eigengap.
+\end{enumerate}
+
+The resulting graph has 986 people and 16,064 undirected edges. The 19 removed people came from 11 departments, and all 42 departments remain present.
+
+\subsection{Symmetric Normalized Laplacian}
+
+Let $A$ be the $986 \times 986$ adjacency matrix ($A_{ij} = 1$ if $i$ and $j$ are linked, otherwise 0) and $D$ the diagonal matrix of degrees, $D_{ii} = \sum_j A_{ij}$. The symmetric normalized Laplacian is
+\begin{equation}
+    L_{\mathrm{sym}} = I - D^{-1/2} A D^{-1/2}.
+\end{equation}
+
+For an eigenvector $v$ with eigenvalue $\lambda$ ($L_{\mathrm{sym}} v = \lambda v$), a small $\lambda$ means that the values of $v$ change little across edges, so linked people get similar values. The eigenvectors with the smallest eigenvalues therefore place densely connected groups close together. Dividing by the degree prevents very active emailers from dominating and corresponds to the normalized cut objective~\parencite{vonluxburg2007tutorial}.
+
+Because the matrix is small, all eigenvalues and eigenvectors were computed exactly with the NumPy function \texttt{linalg.eigh}.
+
+\subsection{Choosing the Number of Clusters}
+
+If a graph consisted of exactly $k$ separate groups, $L_{\mathrm{sym}}$ would have exactly $k$ zero eigenvalues. When the groups are connected by a few edges, the first $k$ eigenvalues are small and are followed by a clear jump. The \emph{eigengap heuristic} chooses
+\begin{equation}
+    \hat{k} = \underset{2 \le k \le 49}{\arg\max} \; (\lambda_{k+1} - \lambda_k),
+\end{equation}
+with eigenvalues sorted as $\lambda_1 \le \lambda_2 \le \dots$. The gap at $k = 1$ is skipped, because for a connected graph $\lambda_1 = 0$ and that gap only confirms that the graph is connected. The search is limited to the first 50 eigenvalues because the heuristic is meant for small $k$; this range still includes the true number of departments (42).
+
+Two settings were analysed: the value suggested by the eigengap, and $k = 42$, the known number of departments.
+
+\subsection{Ng--Jordan--Weiss Spectral Clustering}
+
+The clustering follows the algorithm of \textcite{ng2002spectral}:
+
+\begin{enumerate}
+    \item Form the matrix $U$ (of size $986 \times k$) whose columns are the $k$ eigenvectors of $L_{\mathrm{sym}}$ with the smallest eigenvalues. Each row represents one person.
+    \item Normalize each row to unit length: $T_{ij} = U_{ij} / \lVert U_{i\cdot} \rVert$.
+    \item Cluster the rows of $T$ with k-means into $k$ clusters.
+\end{enumerate}
+
+The row normalization is needed because, for $L_{\mathrm{sym}}$, a person's coordinates are scaled by the square root of their degree, so people with few contacts lie close to the origin. After normalization only the direction of each row remains, which indicates the group. \autoref{lst:njw} shows the implementation.
+
+\begin{lstlisting}[style=compact, caption={Implementation of NJW spectral clustering.}, label={lst:njw}]
+def spectral_clustering(k, seed):
+    X = eigenvectors[:, :k]                           # k smallest eigenvectors
+    X = X / np.linalg.norm(X, axis=1, keepdims=True)  # rows to length 1
+    kmeans = KMeans(n_clusters=k, n_init=10, random_state=seed)
+    return kmeans.fit_predict(X)                      # cluster of each person
+\end{lstlisting}
+
+Because k-means starts from random centres, each setting was run with 10 different random seeds, and results are reported as mean $\pm$ standard deviation.
+
+\subsection{Evaluation Metrics}
+
+Three measures were used, each answering a different question.
+
+\textbf{Adjusted Rand Index (ARI)}~\parencite{hubert1985comparing}. ARI considers all pairs of people and counts how often the clustering and the departments agree (the pair is together in both, or apart in both). It is corrected for chance:
+\begin{equation}
+    \mathrm{ARI} = \frac{\mathrm{RI} - \mathrm{E}[\mathrm{RI}]}{\max(\mathrm{RI}) - \mathrm{E}[\mathrm{RI}]},
+\end{equation}
+where RI is the Rand index. ARI is 1 for identical partitions and about 0 for a random clustering.
+
+\textbf{Normalized Mutual Information (NMI)}~\parencite{strehl2002cluster}. NMI measures how much information the clusters $C$ share with the departments $Y$:
+\begin{equation}
+    \mathrm{NMI}(Y, C) = \frac{I(Y; C)}{\tfrac{1}{2}\bigl[H(Y) + H(C)\bigr]},
+\end{equation}
+where $I$ is the mutual information and $H$ the entropy. It ranges from 0 to 1, but it is not corrected for chance and tends to increase with the number of clusters, so it is reported together with ARI.
+
+\textbf{Modularity}~\parencite{newman2006modularity}. Modularity does not use the departments. It compares the share of edges inside clusters with the share expected in a random graph with the same degrees:
+\begin{equation}
+    Q = \frac{1}{2m} \sum_{i,j} \left[ A_{ij} - \frac{d_i d_j}{2m} \right] \delta(c_i, c_j),
+\end{equation}
+where $m$ is the number of edges, $d_i$ the degree of person $i$, and $\delta(c_i, c_j) = 1$ if $i$ and $j$ are in the same cluster. For reference, the modularity of the true departments was also computed.
+
+% =========================================================
+\section{Results and Analysis}
+% =========================================================
+
+\subsection{Are Departments Visible in the Email Graph?}
+
+Of the 16,064 edges, 33.6\% connect two people of the same department. If people were linked regardless of department, only about 4.7\% would be expected (the sum of the squared department shares). Edges inside departments are therefore about seven times more common than chance, so the email structure reflects the departments and the clustering task is meaningful. At the same time, about two thirds of all edges cross department boundaries.
+
+\subsection{Eigenvalues and the Eigengap}
+
+The ten smallest eigenvalues of $L_{\mathrm{sym}}$ are 0, 0.212, 0.264, 0.291, 0.299, 0.326, 0.371, 0.396, 0.404 and 0.449. As expected for a connected graph, exactly one eigenvalue is zero.
+
+\shot{03_eigenvalues_eigengap.png}
+{The 50 smallest eigenvalues of $L_{\mathrm{sym}}$ (left) and the eigengaps $\lambda_{k+1} - \lambda_k$ (right).}
+{fig:eigengap}
+
+The largest eigengap occurs at $k = 2$ (0.052), but the gaps at $k = 9$ (0.045) and $k = 6$ (0.044) are almost as large (\autoref{fig:eigengap}). The eigenvalues rise smoothly without a clear jump, so the heuristic does not give a reliable number of clusters for this network. Search limits of 20, 100 and 200 eigenvalues also gave $k = 2$.
+
+\subsection{Clustering Results}
+
+\autoref{tab:results} reports the evaluation of both settings over 10 k-means seeds.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Clustering results (mean $\pm$ standard deviation over 10 k-means seeds)}
+    \label{tab:results}
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Setting} & \textbf{ARI} & \textbf{NMI} & \textbf{Modularity} \\
+        \midrule
+        Spectral clustering, $k = 2$ (eigengap) & $0.018 \pm 0.000$ & $0.149 \pm 0.000$ & $0.108 \pm 0.000$ \\
+        Spectral clustering, $k = 42$ & $0.431 \pm 0.009$ & $0.705 \pm 0.004$ & $0.260 \pm 0.002$ \\
+        True departments (reference) & 1 & 1 & 0.288 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{$k = 2$.} The clusters contain 889 and 97 people. The small cluster is almost exactly department 14: 88 of its 97 members belong to that department, which covers 88 of the department's 91 people. The other 41 departments are put together in one cluster, so the agreement with the departments is close to random (ARI 0.018).
+
+\textbf{$k = 42$.} The clusters contain between 8 and 39 people. Agreement with the departments is substantial (ARI 0.431, NMI 0.705), and the small standard deviations show that the result does not depend on a particular k-means start. The modularity of the clusters (0.260) is close to that of the true departments (0.288), so the clusters are almost as community-like as the departments themselves.
+
+\subsection{Departments versus Clusters}
+
+\autoref{fig:heatmap} shows, for $k = 42$, how the people of each department are distributed over the clusters. Clusters are ordered by the department most of their members belong to, so a dark cell on the diagonal means that a department lies mostly in one cluster.
+
+\shot{05_department_cluster_heatmap.png}
+{Share of each department (rows) in each cluster (columns) for $k = 42$.}
+{fig:heatmap}
+
+Many medium-sized departments lie mostly in one cluster. The median department has 63\% of its people in its best-matching cluster, and 14 of the 42 departments have at least 80\% in one cluster; two of these (departments 18 and 33) contain only one person and therefore count automatically. The two largest departments (4 and 14) are split over several clusters, and several small departments are merged into other clusters. While the departments range from 1 to 107 people, the clusters range from 8 to 39, which indicates that k-means on the spectral embedding prefers groups of similar size.
+
+\subsection{Network Visualization}
+
+\autoref{fig:network} draws the network with a force-directed layout (\texttt{networkx.spring\_layout}), in which edges pull linked people together and all nodes push each other apart. Both panels use the same positions; only the colours differ. The layout is used for display only and plays no role in the clustering.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{05_network_k2_vs_k42.png}
+    \caption{The email network coloured by the $k = 2$ clustering (left) and the $k = 42$ clustering (right). In the right panel, each cluster has the colour of its main department.}
+    \label{fig:network}
+\end{figure}
+
+In the left panel, the orange cluster (department 14) forms a visible group on one side of the network, while everyone else forms one large group. In the right panel, several regions keep one colour, corresponding to clusters dominated by one department. The centre of the network is crowded, however, and some of the 42 colours look similar, so the figure serves as an illustration; the quantitative evaluation is given by \autoref{tab:results} and \autoref{fig:heatmap}.
+
+% =========================================================
+\section{Discussion}
+% =========================================================
+
+\subsection{Interpretation of Findings}
+
+The results show that the email network carries real information about the departments: edges inside departments are seven times more common than chance, and with $k = 42$ spectral clustering recovers a substantial part of the department structure (ARI 0.431, NMI 0.705).
+
+The eigengap heuristic, however, did not find a meaningful number of clusters. The network does not consist of a few well-separated groups: about two thirds of the edges cross department boundaries, and the eigenvalues rise smoothly. The heuristic picks out only the most separated department (department 14). This shows that the eigengap is a useful guide when the clusters are clearly separated, but not a reliable rule for every network.
+
+The modularity of the true departments (0.288) is itself moderate. Departments are organizational units, not necessarily communication groups, so even a perfect community-detection method would not reproduce them exactly. In this light, a modularity of 0.260 for the 42 clusters indicates that spectral clustering finds groups of similar quality to the departments.
+
+The difference between ARI and NMI is expected: ARI is corrected for chance and penalizes every pair of people that is wrongly split or merged, such as the large departments 4 and 14 that are split over several clusters, whereas NMI is not corrected for chance and tends to be higher when there are many clusters.
+
+\subsection{Limitations}
+
+\begin{itemize}
+    \item \textbf{Choosing $k = 42$ uses the ground truth.} In a truly unsupervised setting the number of departments would be unknown, and the eigengap does not provide it here.
+    \item \textbf{Information is discarded.} The direction of the emails and the number of emails between two people are ignored; the adjacency matrix is binary and symmetric.
+    \item \textbf{Very small departments cannot be recovered.} Seven departments have fewer than five people and therefore almost no internal edges.
+    \item \textbf{Departments are not the same as communication groups.} People also email across departments, which limits the achievable agreement.
+    \item \textbf{NMI is not corrected for chance}; ARI is the more conservative measure.
+    \item \textbf{One dataset and one method.} The results were not compared with other community-detection algorithms.
+\end{itemize}
+
+% =========================================================
+\section{Conclusion}
+% =========================================================
+
+This project applied Ng--Jordan--Weiss spectral clustering, based on the symmetric normalized Laplacian, to the email-Eu-core network of a European research institution, and compared the clusters with the 42 known departments.
+
+The email graph clearly reflects the departments, with same-department edges about seven times more frequent than chance. The eigengap heuristic did not find a clear number of clusters: its choice, $k = 2$, separated only department 14 and gave an ARI of 0.018. With the known number of departments, $k = 42$, spectral clustering recovered a substantial part of the department structure (ARI $0.431 \pm 0.009$, NMI $0.705 \pm 0.004$), with modularity close to that of the true departments (0.260 versus 0.288). Large departments were split and very small departments could not be recovered.
+
+Overall, spectral clustering can partly reveal the organizational structure of the institution from email communication alone, but choosing the number of clusters without outside knowledge remains the main difficulty for this network.
+
+% ==========================================
+% References
+% ==========================================
+
+\clearpage
+\printbibliography[heading=bibintoc,title={References}]
+
+\end{document}

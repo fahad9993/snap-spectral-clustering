@@ -20,6 +20,11 @@ report/*.fls
 report/*.fdb_latexmk
 report/*.synctex.gz
 report/*.pdf
+report/*.bcf
+report/*.run.xml
+report/*.lof
+report/*.lot
+report/*.xdv
 
 # OS / editor
 .DS_Store
